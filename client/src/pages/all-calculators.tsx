@@ -57,7 +57,13 @@ export default function AllCalculators() {
     let calculators: Calculator[] = [];
 
     if (searchQuery.trim()) {
+      // If there's a search query, start with search results
       calculators = searchResults;
+      
+      // Apply category filter to search results if a specific category is selected
+      if (selectedCategory !== "all") {
+        calculators = calculators.filter(calc => calc.category === selectedCategory);
+      }
     } else if (selectedCategory === "all") {
       calculators = allCalculators;
     } else {
